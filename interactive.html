@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Madhu - Interaction</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        /* Card Expansion Grid */
+        .interaction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 900px;
+            z-index: 50;
+            /* Above dimmer */
+            position: relative;
+        }
+
+        .interact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 51;
+            text-align: left;
+            overflow: hidden;
+            height: 100px;
+            /* Rest height */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .interact-card:hover {
+            box-shadow: 0 10px 40px rgba(139, 94, 60, 0.2);
+            border-color: rgba(139, 94, 60, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .interact-card.active {
+            height: 250px;
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 50px rgba(74, 144, 226, 0.2);
+            z-index: 2005;
+            /* Lift above everything */
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            font-family: 'Playfair Display', serif;
+            transition: color 0.3s;
+        }
+
+        .interact-card:hover .card-title {
+            color: var(--text-color);
+        }
+
+        .card-hint {
+            font-size: 0.9rem;
+            color: #5a6b8c;
+            transition: opacity 0.3s;
+        }
+
+        .interact-card.active .card-hint {
+            opacity: 0;
+        }
+
+        .card-body {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            transition-delay: 0.1s;
+        }
+
+        .interact-card.active .card-body {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hold to Reveal Section */
+        .hold-section {
+            margin-top: 60px;
+            position: relative;
+            z-index: 50;
+            width: 100%;
+        }
+
+        .hold-btn {
+            background: rgba(139, 94, 60, 0.1);
+            border: 1px solid rgba(139, 94, 60, 0.5);
+            border-radius: 40px;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .hold-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: rgba(139, 94, 60, 0.3);
+            transition: width 0s;
+        }
+
+        .hold-btn.holding::before {
+            width: 100%;
+            transition: width 2s linear;
+            /* 2 second hold */
+        }
+
+        .hold-result {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            color: var(--accent-brown);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hold-result.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Drag Slider */
+        .drag-section {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 500px;
+            z-index: 50;
+            position: relative;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.6);
+            transition: background 0.15s ease-in-out;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--text-color);
+        }
+
+        .slider-output {
+            margin-top: 30px;
+            font-size: 2rem;
+            color: var(--text-color);
+            font-family: 'Playfair Display', serif;
+            transition: color 0.4s, transform 0.2s;
+        }
+
+        /* Global Background Dimmer */
+        .bg-dimmer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 15, 0.85);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .bg-dimmer.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div id="particles-js"></div>
+    <div class="bg-dimmer" id="global-dimmer"></div>
+
+    <nav class="site-nav">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="moments.html">Moments</a>
+            <a href="interactive.html" class="active">Interaction</a>
+            <a href="final.html">Final</a>
+        </div>
+    </nav>
+
+    <button id="floating-music-btn" class="float-audio action-btn">🎵</button>
+    <audio id="bg-music" src="https://www.soundhelix.com/architecture/Audio-1.mp3" loop></audio>
+
+    <section id="interactive" class="section flex-center">
+        <!-- Title -->
+        <div class="fade-in text-center mb-4">
+            <h2 class="accent-title">A Few Small Things 🤎</h2>
+        </div>
+
+        <div class="center-text stagger-text fade-in" style="margin-bottom: 50px;">
+            <p class="big-text word-stagger">Konjam try pannalama…</p>
+            <p class="big-text word-stagger" style="color: var(--accent-brown); font-style: italic;">just for fun 🙂</p>
+        </div>
+
+        <!-- 1. EXPAND CARDS -->
+        <div class="interaction-grid fade-in">
+            <div class="interact-card">
+                <div class="card-header">
+                    <span class="card-title">Something simple</span>
+                    <span class="card-hint">Tap •</span>
+                </div>
+                <div class="card-body">
+                    Un kitta pesumbodhu…<br>oru calm feel varum.
+                </div>
+            </div>
+
+            <div class="interact-card">
+                <div class="card-header">
+                    <span class="card-title">Not obvious</span>
+                    <span class="card-hint">Tap •</span>
+                </div>
+                <div class="card-body">
+                    Nee try pannaama different-a iruka.
+                </div>
+            </div>
+
+            <div class="interact-card">
+                <div class="card-header">
+                    <span class="card-title">Small detail</span>
+                    <span class="card-hint">Tap •</span>
+                </div>
+                <div class="card-body">
+                    Un silence kuda konjam meaning irukum.
+                </div>
+            </div>
+
+            <div class="interact-card">
+                <div class="card-header">
+                    <span class="card-title">Just saying</span>
+                    <span class="card-hint">Tap •</span>
+                </div>
+                <div class="card-body">
+                    Nee romba periya vishayam illa…<br>aana konjam different.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. DRAG SLIDER -->
+        <div class="drag-section text-center fade-in">
+            <p style="color: #5a6b8c; margin-bottom: 20px; font-style: italic;">Drag slowly...</p>
+            <input type="range" min="0" max="3" value="0" class="slider" id="vibe-slider">
+            <div class="slider-output" id="slider-text">Calm</div>
+        </div>
+
+        <!-- 3. HOLD BUTTON -->
+        <div class="hold-section text-center fade-in">
+            <button class="hold-btn" id="hold-button">Press and Hold 🤫</button>
+            <div class="hold-result" id="hold-output">
+                Still holding…<br>sari dhaan 🙂
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="center-text fade-in" style="margin-top: 80px;">
+            <p class="big-text" style="color: var(--text-color); font-style: italic;">Seri… pothum 🙂</p>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // PAGE SPECIFIC LOGIC (Interaction layer mechanics missing from global script)
+        document.addEventListener("DOMContentLoaded", () => {
+            const dimmer = document.getElementById('global-dimmer');
+            const cards = document.querySelectorAll('.interact-card');
+
+            // --- Card Expansion Logic ---
+            cards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent document click from closing it instantly
+
+                    const isActive = card.classList.contains('active');
+
+                    // Close all other cards
+                    cards.forEach(c => c.classList.remove('active'));
+
+                    if (!isActive) {
+                        card.classList.add('active');
+                        dimmer.classList.add('active');
+                    } else {
+                        dimmer.classList.remove('active');
+                    }
+                });
+            });
+
+            // Close cards when clicking outside (dimmer layer)
+            dimmer.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                dimmer.classList.remove('active');
+            });
+
+            // --- Hold to Reveal Logic ---
+            const holdBtn = document.getElementById('hold-button');
+            const holdOutput = document.getElementById('hold-output');
+            let holdTimer;
+
+            const startHold = () => {
+                holdBtn.classList.add('holding');
+                holdTimer = setTimeout(() => {
+                    holdOutput.classList.add('show');
+                    holdBtn.innerText = "Okay, nice 🙂";
+                }, 2000); // 2 second hold requirement
+            }
+
+            const endHold = () => {
+                holdBtn.classList.remove('holding');
+                clearTimeout(holdTimer);
+            }
+
+            // Mouse Events
+            holdBtn.addEventListener('mousedown', startHold);
+            holdBtn.addEventListener('mouseup', endHold);
+            holdBtn.addEventListener('mouseleave', endHold);
+
+            // Touch Events (for Mobile)
+            holdBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); });
+            holdBtn.addEventListener('touchend', endHold);
+            holdBtn.addEventListener('touchcancel', endHold);
+
+
+            // --- Drag Slider Logic ---
+            const slider = document.getElementById('vibe-slider');
+            const sliderText = document.getElementById('slider-text');
+            const words = ["Calm", "Genuine", "Different", "Rare"];
+            const colors = ["#E6ECFF", "#4A90E2", "#8B5E3C", "#6FB1FC"];
+
+            slider.addEventListener('input', () => {
+                const val = parseInt(slider.value);
+                sliderText.innerText = words[val];
+                sliderText.style.color = colors[val];
+                sliderText.style.transform = "scale(1.1)";
+                setTimeout(() => { sliderText.style.transform = "scale(1)"; }, 200);
+            });
+        });
+    </script>
+</body>
+
+</html>

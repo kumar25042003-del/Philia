@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Madhu - Home</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+
+    <nav class="site-nav">
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="moments.html">Moments</a>
+            <a href="interactive.html">Interaction</a>
+            <a href="final.html">Final</a>
+        </div>
+    </nav>
+
+    <!-- Floating Music Button -->
+    <button id="floating-music-btn" class="float-audio action-btn">🎵</button>
+    <audio id="bg-music" src="https://www.soundhelix.com/architecture/Audio-1.mp3" loop></audio>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="fullscreen flex-center">
+        <div class="hero-content fade-in text-center">
+            <h1 class="accent-title">For You, Madhu 🤎</h1>
+            <p class="subtitle" id="hero-typewriter"></p>
+        </div>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- UI MODAL SYSTEM (Required for JS compatibility) -->
+    <div id="ui-modal" class="custom-modal-overlay hidden">
+        <div class="custom-modal-card">
+            <span class="close-modal" onclick="closeCustomModal()">&times;</span>
+            <div class="modal-body">
+                <p id="modal-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Madhu - Moments</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div id="particles-js"></div>
+
+    <nav class="site-nav">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="moments.html" class="active">Moments</a>
+            <a href="interactive.html">Interaction</a>
+            <a href="final.html">Final</a>
+        </div>
+    </nav>
+
+    <!-- Floating Music Button -->
+    <button id="floating-music-btn" class="float-audio action-btn">🎵</button>
+    <audio id="bg-music" src="https://www.soundhelix.com/architecture/Audio-1.mp3" loop></audio>
+
+    <section id="moments" class="section flex-center">
+        <!-- Title -->
+        <div class="fade-in text-center mb-4">
+            <h2 class="accent-title">Moments 🤎</h2>
+        </div>
+
+        <!-- Intro Line -->
+        <div class="glass-container center-text stagger-text fade-in" style="margin-bottom: 70px;">
+            <p class="big-text word-stagger">Ellam periya vishayam illa…</p>
+            <p class="big-text word-stagger" style="color: var(--accent-brown)">aana sila moments dhaan stay aagum.</p>
+        </div>
+
+        <!-- The Timeline -->
+        <div class="timeline-container" style="margin-bottom: 70px;">
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Meaning illaama pesina conversations</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Edho sollanum nu illa… aana pesina neram</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Silence irundhaalum uncomfortable illaadha moments</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Random-a siricha nerangal</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Kovam vandhaalum, adhukku apram normal aana neram</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>“Seri vidu” nu sollitu move aana moments</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Konjam pesinaalum nalla feel aana time</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p>Over-a yosikaama irundha neram</p>
+            </div>
+            <div class="timeline-item timeline-anim">
+                <div class="dot"></div>
+                <p style="color: var(--accent-brown)">Small things… aana marakka mudiyadha feel</p>
+            </div>
+        </div>
+
+        <!-- Deeper Layer -->
+        <div class="glass-container center-text stagger-text fade-in" style="margin-bottom: 50px;">
+            <p class="big-text word-stagger">Sila moments ku explanation illa…</p>
+            <p class="big-text word-stagger">aana adhu dhaan nalla irukum.</p>
+        </div>
+
+        <!-- Connection Line -->
+        <div class="glass-container center-text stagger-text fade-in" style="margin-bottom: 50px;">
+            <p class="big-text word-stagger">Namma pesinadhu ellam<br>romba periya vishayam illa…</p>
+            <br>
+            <p class="big-text word-stagger" style="color: var(--accent-blue);">aana adhuvum konjam different.</p>
+        </div>
+
+        <!-- Closing Line -->
+        <div class="glass-container center-text stagger-text fade-in"
+            style="margin-bottom: 50px; background: transparent; border: none; box-shadow: none;">
+            <h3 class="accent-title word-stagger" style="font-size: 2.5rem;">Simple dhaan…</h3>
+            <p class="big-text word-stagger mt-2" style="color: var(--accent-brown);">aana stay aagudhu. 🤎</p>
+        </div>
+
+    </section>
+
+    <!-- UI MODAL SYSTEM required for globals -->
+    <div id="ui-modal" class="custom-modal-overlay hidden">
+        <div class="custom-modal-card">
+            <span class="close-modal" onclick="closeCustomModal()">&times;</span>
+            <div class="modal-body">
+                <p id="modal-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

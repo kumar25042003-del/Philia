@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Madhu - Gallery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div id="particles-js"></div>
+
+    <nav class="site-nav">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="moments.html">Moments</a>
+            <a href="interactive.html">Interaction</a>
+            <a href="final.html">Final</a>
+        </div>
+    </nav>
+
+    <!-- Floating Music Button -->
+    <button id="floating-music-btn" class="float-audio action-btn">🎵</button>
+    <audio id="bg-music" src="https://www.soundhelix.com/architecture/Audio-1.mp3" loop></audio>
+
+    <section id="gallery" class="section flex-center">
+        <!-- Title -->
+        <div class="fade-in text-center mb-4">
+            <h2 class="accent-title">Moments 🤎</h2>
+            <p class="caption">Simple… but they stay.</p>
+        </div>
+
+        <!-- Advanced Masonry Gallery for 11 Photos -->
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item" onclick="openModalImg('src/photo 1.jpg')">
+                <img src="src/photo 1.jpg" alt="Moment 1" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/400x500/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Just this moment 🤎</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 2.jpg')">
+                <img src="src/photo 2.jpg" alt="Moment 2" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/600x400/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Simple, but real</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 3.jpg')">
+                <img src="src/photo 3.jpg" alt="Moment 3" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/400x600/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Nothing more needed</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 4.jpg')">
+                <img src="src/photo 4.jpg" alt="Moment 4" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/500x500/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Calm, as always</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 5.jpg')">
+                <img src="src/photo 5.jpg" alt="Moment 5" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/600x300/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Unplanned… but nice</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 6.jpg')">
+                <img src="src/photo 6.jpg" alt="Moment 6" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/400x400/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Just being you</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 7.jpg')">
+                <img src="src/photo 7.jpg" alt="Moment 7" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/400x600/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">No reason… still good</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 8.jpg')">
+                <img src="src/photo 8.jpg" alt="Moment 8" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/600x500/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Just this moment 🤎</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 9.jpg')">
+                <img src="src/photo 9.jpg" alt="Moment 9" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/400x300/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Simple, but real</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 10.jpg')">
+                <img src="src/photo 10.jpg" alt="Moment 10" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/500x500/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Nothing more needed</span>
+            </div>
+            <div class="gallery-item" onclick="openModalImg('src/photo 11.jpg')">
+                <img src="src/photo 11.jpg" alt="Moment 11" loading="lazy"
+                    onerror="this.src='https://via.placeholder.com/600x600/1F2A44/EAF4FF?text=Moment'">
+                <span class="hover-caption">Calm, as always</span>
+            </div>
+        </div>
+
+        <!-- Closing Touch -->
+        <div class="glass-container center-text stagger-text fade-in"
+            style="margin-top: 80px; margin-bottom: 50px; background: transparent; border: none; box-shadow: none;">
+            <p class="big-text word-stagger">Not everything needs a reason…</p>
+            <p class="big-text word-stagger" style="color: var(--accent-brown); font-style: italic;">some things just
+                stay.</p>
+        </div>
+    </section>
+
+    <!-- IMAGE MODAL SYSTEM -->
+    <div id="img-modal" class="custom-modal-overlay hidden" style="flex-direction: column;">
+        <span class="close-modal" onclick="closeImgModal()">&times;</span>
+        <img id="full-img" src="" alt="Fullscreen view" style="max-height: 75vh;">
+        <p class="caption mt-2"
+            style="font-family: 'Playfair Display', serif; color: var(--accent-blue); font-size: 1.3rem;">Some moments
+            don't need explanation 🤎</p>
+    </div>
+
+    <!-- UI MODAL SYSTEM required for globals -->
+    <div id="ui-modal" class="custom-modal-overlay hidden">
+        <div class="custom-modal-card"><span class="close-modal" onclick="closeCustomModal()">&times;</span>
+            <div class="modal-body">
+                <p id="modal-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
